@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGH DNS Manager</title>
+<meta name="description" content="Set up and manage your own AdGuard Home DNS servers from one dashboard. A FriendlyDev product.">
+<meta name="theme-color" content="#3a2352">
+<link rel="canonical" href="https://agh-dns.github.io/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agh-dns.github.io/">
+<meta property="og:title" content="AGH DNS Manager">
+<meta property="og:description" content="Set up and manage your own AdGuard Home DNS servers from one dashboard.">
+<meta property="og:image" content="https://agh-dns.github.io/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/rubik-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="name">AGH DNS Manager</p>
+    <h1>Your own DNS servers, with a night watch.</h1>
+    <p class="lead">Set up and manage AdGuard Home on servers you control. One dashboard runs all of them, and your devices get ad-blocking, encrypted DNS wherever they are.</p>
+    <figure class="perch">
+      <img class="owl" src="img/owl.svg" alt="" width="150" height="150">
+      <img class="shot" src="img/check.webp" width="1840" height="610" alt="The Check a domain page. It says doubleclick.net is blocked, and names the rule and the list it came from.">
+      <figcaption>Type a name, and it tells you which rule blocked it and which list that came from.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap">
+    <h2>One bad change stops at one server</h2>
+    <p class="intro">Say you allow a domain that a list got wrong. Here's what happens after you click, with two servers in London and Amsterdam.</p>
+    <ol class="route">
+      <li><h3>Pull request</h3><p>The dashboard opens one in your own GitHub repo, so every change has a history.</p></li>
+      <li><h3>Tests</h3><p>Your settings are checked, then loaded into a real AdGuard Home. It merges by itself if they pass.</p></li>
+      <li><h3>Amsterdam</h3><p>The last server on your list goes first. It runs the change for 10 minutes and has to pass 10 health checks.</p></li>
+      <li><h3>London</h3><p>Only now does the next server get it. If Amsterdam is unwell, London never does.</p></li>
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>See what your network is up to</h2>
+        <p>Each server reports every hour. You get seven days of lookups by domain and by device, and how much was blocked.</p>
+        <p>The dashboard sits behind Cloudflare Access, so only the people you name can sign in.</p>
+      </div>
+      <img class="shot" src="img/stats.webp" width="2400" height="1800" loading="lazy" alt="The Stats page: totals, a chart of answered and blocked queries per hour, and the top domains and devices.">
+    </div>
+  </section>
+
+  <section class="wrap split flip">
+    <div>
+      <h2>A broken server takes itself out</h2>
+      <p>With two or more servers, one that stops answering leaves your DNS name in about two minutes. It goes back in when it recovers.</p>
+      <p>The dashboard isn't in the path of a lookup. If Cloudflare or GitHub is down, your servers carry on with the lists they already have.</p>
+    </div>
+    <img class="shot" src="img/servers.webp" width="2400" height="1800" loading="lazy" alt="The dashboard, with London and Amsterdam side by side: disk, memory, security updates and certificate dates for each.">
+  </section>
+
+  <section class="wrap">
+    <h2>The rest of it</h2>
+    <dl class="more">
+      <div><dt>Merged lists</dt><dd>Your blocklists become one each night, without the overlaps. Small servers cope with large lists that way.</dd></div>
+      <div><dt>Device setup</dt><dd>Apple profiles, DNS stamps and DNS over HTTPS addresses, made for each device.</dd></div>
+      <div><dt>No DNS company in between</dt><dd>Unbound looks names up straight from the internet's own name servers, and checks DNSSEC.</dd></div>
+      <div><dt>Optional extras</dt><dd>Slack alerts, Sentry, Tailscale and 1Password. Leave out any you don't want.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap needs">
+    <div>
+      <h2>What you'd need</h2>
+      <ul>
+        <li>A domain with its DNS at Cloudflare</li>
+        <li>A Cloudflare account</li>
+        <li>A private repo on a paid GitHub plan</li>
+        <li>One Ubuntu server, or better two in different places</li>
+      </ul>
+      <p>An AI coding tool can walk you through setup, one question at a time. You can follow the guide by hand too.</p>
+    </div>
+    <div class="status">
+      <h2>Where it's at</h2>
+      <p>It's built and passes its tests. Nobody has installed it from scratch yet, so there's no public download.</p>
+      <p>For now it's shared privately. News will go on <a href="https://github.com/agh-dns">our GitHub page</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="product">A FriendlyDev product</p>
+    <p>It uses <a href="https://github.com/AdguardTeam/AdGuardHome">AdGuard Home</a> and <a href="https://github.com/NLnetLabs/unbound">Unbound</a>. AGH DNS Manager is independent: AdGuard doesn't make, endorse or support it.</p>
+    <p>The numbers in the pictures are made up. This site sets no cookies and loads nothing from anyone else.</p>
+  </div>
+</footer>
+</body>
+</html>
